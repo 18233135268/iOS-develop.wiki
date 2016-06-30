@@ -1,6 +1,6 @@
 首页
 # [[Home]]
 Tcp/ip
-# [[Tcp/ip]]
+# [[Tcp/Ip]]
 iOS
-# [[ios]]
+# [[iOS]]
