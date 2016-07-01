@@ -1,1 +1,16 @@
 Back[[iOS 开发标准库学习]]
+== UITextFieldDelegate ==
+# UITextFieldDelegate 协议方法的介绍
+<source lang="swift">
+// 编辑文本调用此方法。如果你想在某些情况下防止编辑的话，实现这个方法。
+optional func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool
+
+// 使 textField 成为第一响应者，使用此方法来更新状态信息或执行其他任务
+optional func textFieldDidBeginEditing(_ textField: UITextField) 
+
+// 当要求失去第一响应者时调用次方法，当用户选择一个控件或当你调用文本域的resignfirstresponder方法，失去第一响应者。
+optional func textFieldShouldEndEditing(_ textField: UITextField) -> Bool
+
+// 当失去第一响应者之后调用次方法，您可能会使用此方法隐藏仅在编辑时才可见的覆盖视图
+optional func textFieldDidEndEditing(_ textField: UITextField)
+</source>
