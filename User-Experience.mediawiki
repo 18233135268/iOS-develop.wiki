@@ -1,6 +1,8 @@
 Back[[iOS 开发标准库学习]]
 == UITextFieldDelegate ==
 # UITextFieldDelegate 协议方法的介绍
+----
+=== Managing Editing ===
 <source lang="swift">
 // 编辑文本调用此方法。如果你想在某些情况下防止编辑的话，实现这个方法。
 optional func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool
@@ -14,3 +16,14 @@ optional func textFieldShouldEndEditing(_ textField: UITextField) -> Bool
 // 当失去第一响应者之后调用次方法，您可能会使用此方法隐藏仅在编辑时才可见的覆盖视图
 optional func textFieldDidEndEditing(_ textField: UITextField)
 </source>
+----
+=== Editing the Text Field's Text ===
+<source lang="swift">
+// 修改文本时调用此方法
+// 使用此方法来验证文本，因为它是由用户键入的。例如，您可以使用此方法，以防止用户输入除去数值的任何值。
+optional func textField(_ textField: UITextField,shouldChangeCharactersInRange range: NSRange,replacementString string: String) -> Bool
+
+// 
+optional func textFieldShouldClear(_ textField: UITextField) -> Bool
+</source>
+----
