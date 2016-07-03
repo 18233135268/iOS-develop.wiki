@@ -23,7 +23,10 @@ optional func textFieldDidEndEditing(_ textField: UITextField)
 // 使用此方法来验证文本，因为它是由用户键入的。例如，您可以使用此方法，以防止用户输入除去数值的任何值。
 optional func textField(_ textField: UITextField,shouldChangeCharactersInRange range: NSRange,replacementString string: String) -> Bool
 
-// 
+// 文本字段调用此方法响应用户按内置的“清除”按钮。(这个按钮不显示默认情况下，可以通过改变在文本字段的属性值。clearButtonMode启用）这种方法也叫做当编辑开始，clearsOnBeginEditing属性的文本字段设置为true。
 optional func textFieldShouldClear(_ textField: UITextField) -> Bool
+
+// 当用户点击返回按钮时,调用此方法
+optional func textFieldShouldReturn(_ textField: UITextField) -> Bool
 </source>
 ----
