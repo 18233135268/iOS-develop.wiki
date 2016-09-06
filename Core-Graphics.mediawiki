@@ -16,12 +16,14 @@ CGContextRestoreGState():
 ----
 === 绘图路径相关函数 ===
 ----
+<source lang="swift">
 //定位到某个点
 CGContextMoveToPoint(): 
 //画线，添加一条直线到一个点
 CGContextAddLineToPoint(): 
 //画矩形
 CGContextAddRect():
+</source>
 ----
 === 绘图设置相关函数 ===
 ----
