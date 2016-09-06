@@ -1,16 +1,22 @@
 ----
 == 绘图上下相关函数 ==
 ----
-----
-=== 绘图路径相关函数 ===
-----
 <source lang="swift">
 //获取当前绘图上下文，绘图的第一步，可以理解为画布
 UIGraphicsGetCurrentContext():
 
 //保存上下文状态，这个函数的作用是将当前图形状态推入堆栈。之后，您对图形状态所做的修改会影响随后的描画操作，但不影响存储在堆栈中的拷贝。
 CGContextSaveGState():
+
+//恢复上下文状态，通过这个函数把堆栈顶部的状态弹出，返回到之前的图形状态。和CGContextSaveGState()配对使用。
+CGContextRestoreGState(): 
+
+附：CGContextSaveGState()和CGContextRestoreGState()使用举例：整个绘图都是红色，但是中间需要有个图是灰色，这种场景就可以使用这两个函数处理了。
 </source>
+----
+=== 绘图路径相关函数 ===
+----
+
 ----
 === 绘图设置相关函数 ===
 ----
