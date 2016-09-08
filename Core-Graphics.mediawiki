@@ -107,3 +107,98 @@ CGContextEOFillPath():
 CGContextDrawPath():
 </source>
 ----
+=== 使用CGContextRef创建 ===
+----
+<source lang="swift">
+//开始画路径
+CGContextBeginPath
+
+//移动到某一点
+CGContextMoveToPoint
+
+//画直线
+CGContextAddLineToPoint
+
+//画饼图
+CGContextAddCurveToPoint
+
+//画椭圆
+CGContextAddEllipseInRect
+
+//画圆
+CGContextAddARC
+
+//画方框
+CGContextAddRect
+
+//封闭当前路径
+CGContextClosePath
+</source>
+----
+=== 使用CGPathRef创建 ===
+----
+<source lang="swift">
+//其余的与上边的函数一一对应
+CGPathCreateMutable
+
+CGPathMoveToPoint
+
+CGPathAddLineToPoint
+
+CGPathAddCurveToPoint
+
+CGPathAddEllipseInRect
+
+CGPathAddArc
+
+CGPathAddRect
+
+CGPathCloseSubpath
+
+//添加一个新的路径
+CGContextAddPath
+</source>
+----
+=== 使用UIBezierPath创建 ===
+----
+<source lang="Object-C">
+//创建path
++(instancetype)bezierPath;
+
+//矩形
++(instancetype)bezierPathWithRect:(CGRect)rect;
+
+//以矩形框为切线画圆
++(instancetype)bezierPathWithOvalInRect:(CGRect)rect;
+
+//带圆角的矩形框
++(instancetype)bezierPathWithRoundedRect:(CGRect)rect cornerRadius:(CGFloat)cornerRadius;
+
+//画圆弧
++(instancetype)bezierPathWithArcCenter:(CGPoint)center radius:(CGFloat)radius startAngle:(CGFloat)startAngle endAngle:(CGFloat)endAngle clockwise:(BOOL)clockwise;
+
+//移动到某一点
+-(void)moveToPoint:(CGPoint)point;
+
+//添加直线
+-(void)addLineToPoint:(CGPoint)point;
+
+//带一个基准点的曲线
+-(void)addQuadCurveToPoint:(CGPoint)endPoint controlPoint:(CGPoint)controlPoint;
+
+//带两个基准点的曲线
+-(void)addCurveToPoint:(CGPoint)endPoint controlPoint1:(CGPoint)controlPoint1 controlPoint2:(CGPoint)controlPoint2;
+
+//封闭路径
+-(void)closePath;
+
+//添加新的路径
+-(void)appendPath:(UIBezierPath *)bezierPath;
+
+//渲染
+//填充Fill:将路径内部填充渲染
+-(void)fill;
+//描边Stroke:不填充，只对路径进行渲染
+-(void)stroke;
+</source>
+----
