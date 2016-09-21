@@ -9,3 +9,6 @@ React-Native
 # [[React-Native iOS开发]]
 Redux
 # [[Redux 基础]]
+Angularjs
+# [[typeScript 语法]]
+# [[Angularjs 开发]]
