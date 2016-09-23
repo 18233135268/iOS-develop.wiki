@@ -1,0 +1,46 @@
+----
+== 表单 ==
+# 只有把FromModule添加到本应用的imports数组中，这样我们才能使用表单
+# 把组件添加到ngModule 的imports列表中，这会让我们的应用能使用模版驱动表单的所有特性，包括ngmodul
+# 把组件添加到ngModule 的declarations列表中，这让组件本模块中随处都可以访问
+----
+----
+== 绑定目标 ==
+----
+----
+=== Property 绑定 ===
+==== 元素的 Property ====
+<source lang="html">
+  <img [src] = "heroImageUrl">
+</source>
+==== 组件的 Property ====
+<source lang="html">
+  <hero-detail [hero]="currentHero"></hero-detail>
+</source>
+==== 指令的 Property ====
+<source lang="html">
+ <div [ngClass] = "{selected: isSelected}"></div>
+</source>
+----
+----
+=== 事件绑定 ===
+==== 元素的事件 ====
+<source lang="html">
+  <button (click)="onSave()">Save</button>
+</source>
+==== 组件的事件 ====
+<source lang="html">
+  <hero-detail (deleteRequest)="deleteHero()"><hero-detail>
+</source>
+==== 指令的事件 ====
+<source lang="html">
+  <div (myClick)="clicked=$event">click me</div>
+</source>
+----
+----
+=== 双向绑定 ===
+==== 事件与 property ====
+<source lang="html">
+  <input [(ngModel)]="heroName">
+</source>
+----
