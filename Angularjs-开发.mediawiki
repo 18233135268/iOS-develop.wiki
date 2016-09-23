@@ -44,3 +44,46 @@
   <input [(ngModel)]="heroName">
 </source>
 ----
+----
+=== Attribute 绑定 ===
+==== Attribute 例外情况 ====
+<source lang="html">
+  <button [attr.aria-label]="help">help</button>
+</source>
+----
+----
+=== Class 绑定 ===
+==== class property ====
+<source lang="html">
+  <div [class.special]="isSpecial">Special</div>
+</source>
+----
+----
+=== Style 绑定 ===
+==== style property ====
+<source lang="html">
+   <button [style.color] = "isSpecial ? 'red':'green'">
+</source>
+----
+----
+== 使用 EventEmitter 实现自定义事件 ==
+----
+----
+#指令使用典型的 Angular EventEmitter 来触发自定义事件，指令创建一个 EventEmitter 实例，并且把它的一个属性暴露出来。指令调用 EventEmitter.emit(payload) 来触发事件，传进去的消息载荷可以是任何东西。父指令通过绑定到这个属性来监听这个事件，并且通过$event 对象来访问这个载荷。
+<source lang="html">
+template: `
+<div>
+  <img src="{{heroImageUrl}}">
+  <span [style.text-decoration]="lineThrough">
+    {{prefix}} {{hero?.fullName}}
+  </span>
+  <button (click)="delete()">Delete</button>
+</div>`
+// This component make a request but it can't actually delete a hero.
+deleteRequest = new EventEmitter<Hero>();
+
+delete() {
+  this.deleteRequest.emit(this.hero);
+}
+</source>
+----
