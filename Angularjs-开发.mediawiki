@@ -87,3 +87,73 @@ delete() {
 }
 </source>
 ----
+----
+== NgSwitch ==
+<source lang="html">
+<span [ngSwitch]="toeChoice">
+  <span *ngSwitchCase="'Eenie'">Eenie</span>
+  <span *ngSwitchCase="'Meanie'">Meanie</span>
+  <span *ngSwitchCase="'Miney'">Miney</span>
+  <span *ngSwitchCase="'Moe'">Moe</span>
+  <span *ngSwitchDefault>other</span>
+</span>
+</source>
+# ngSwitch: 绑定到一个返回开关值的表达式
+# ngSwitchCase: 绑定到一个返回匹配值的表达式
+# ngSwitchDefault: 一个用于标记出默认元素的 Attribute
+----
+----
+== Angular 小抄 ==
+----
+----
+// *符号表示当前元素将变成一个内嵌模版 等价于 <template [myUnless] = "myExpression"><p>...</p></template>
+<source lang="html">
+<p *myUnless="myExpression">...</p>	
+</source>
+----
+=== 组件与指令的变更检测与生命周期的钩子 ===
+----
+// 构造器，所有生命周期钩子之前调用，使用它来注入依赖，但是要避免用它做较重的工作
+<source lang="html">
+ constructor(myService: MyService,...){...}
+</source>
+// 在输入属性每次变化了之后，开始处理内容或子视图之前被调用。
+<source lang="html">
+ ngOnChanges(changeRecord){...}
+</source>
+// 在执行构造函数，初始化输入属性，第一次调用完 ngOnChanges 之后调用
+<source lang="html">
+ ngOnInit(){...}
+</source>
+// 每当检查组件或指令的输入属性是否变化时调用，通过它，可以用自定义的方式来扩展变更检测逻辑
+<source lang="html">
+ ngDoCheck(){...}
+</source>
+// 当组件或指令的内容已经初始化，ngOnInit 完成之后调用
+<source lang="html">
+ ngAfterContentInit(){...}
+</source>
+// 在每次检查完组件或指令的内容之后调用
+<source lang="html">
+ ngAfterContentChecked(){...}
+</source>
+// 当组件的视图已经初始化完毕，每次 ngAfterContentInit 之后被调用，只适用于组件
+<source lang="html">
+ ngAfterViewInit(){...}
+</source>
+// 每次检查完组件的视图之后调用，只适用于组件
+<source lang="html">
+ ngAfterViewChecked(){...}
+</source>
+// 在所属实例被销毁之前，只调用一次
+<source lang="html">
+ngOnDestroy(){...}
+</source>
+----
+----
+== 路由 ==
+----
+----
+=== 路由参数 ===
+# 可选信息有很多种形式，搜索条件通常就不是严格结构化的，比如 name="wind";有很多个值也很常见如 after='12/31/2015'&&'1/1/2017';而且顺序无关，如 before='1/1/2017'&after='12/31/2015' ，还可能有很多种变体格式，如 during='currentYear' 。
+----
