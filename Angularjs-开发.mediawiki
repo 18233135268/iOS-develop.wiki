@@ -157,3 +157,135 @@ ngOnDestroy(){...}
 === 路由参数 ===
 # 可选信息有很多种形式，搜索条件通常就不是严格结构化的，比如 name="wind";有很多个值也很常见如 after='12/31/2015'&&'1/1/2017';而且顺序无关，如 before='1/1/2017'&after='12/31/2015' ，还可能有很多种变体格式，如 during='currentYear' 。
 ----
+=== 为路由组件添加动画 ===
+// HostBinding 装饰器来绑定到路由组件
+<source lang="html">
+import { Component, OnInit, HostBinding,
+         trigger, transition, animate,
+         style, state } from '@angular/core';
+</source>
+// 转场动画组件进入应用视图时触发 （void=>*）, (*=>void) 在离开时触发 
+<source lang="html">
+@Component({
+  template: `
+  <h2>HEROES</h2>
+  <div *ngIf="hero">
+    <h3>"{{hero.name}}"</h3>
+    <div>
+      <label>Id: </label>{{hero.id}}</div>
+    <div>
+      <label>Name: </label>
+      <input [(ngModel)]="hero.name" placeholder="name"/>
+    </div>
+    <p>
+      <button (click)="gotoHeroes()">Back</button>
+    </p>
+  </div>
+  `,
+  animations: [
+    trigger('routeAnimation', [
+      state('*',
+        style({
+          opacity: 1,
+          transform: 'translateX(0)'
+        })
+      ),
+      transition('void => *', [
+        style({
+          opacity: 0,
+          transform: 'translateX(-100%)'
+        }),
+        animate('0.2s ease-in')
+      ]),
+      transition('* => void', [
+        animate('0.5s ease-out', style({
+          opacity: 0,
+          transform: 'translateY(100%)'
+        }))
+      ])
+    ])
+  ]
+})
+</source>
+----
+----
+=== 路由重定向 ===
+<source lang="html">
+import { ModuleWithProviders }   from '@angular/core';
+import { Routes, RouterModule }  from '@angular/router';
+
+import { CrisisCenterHomeComponent } from './crisis-center-home.component';
+import { CrisisListComponent }       from './crisis-list.component';
+import { CrisisCenterComponent }     from './crisis-center.component';
+import { CrisisDetailComponent }     from './crisis-detail.component';
+
+const crisisCenterRoutes: Routes = [
+  {
+    path: '',
+    redirectTo: '/crisis-center',
+    pathMatch: 'full'
+  },
+  {
+    path: 'crisis-center',
+    component: CrisisCenterComponent,
+    children: [
+      {
+        path: '',
+        component: CrisisListComponent,
+        children: [
+          {
+            path: ':id',
+            component: CrisisDetailComponent,
+          },
+          {
+            path: '',
+            component: CrisisCenterHomeComponent
+          }
+        ]
+      }
+    ]
+  }
+];
+
+export const crisisCenterRouting: ModuleWithProviders = RouterModule.forChild(crisisCenterRoutes);
+</source>
+----
+----
+=== 相对导航 ===
+# 要使用 Route 进行相对导航，可以使用 ActivatedRoute 来告诉路由器我们正在 RouterState 中的什么地方，RouterState 是激活路由组成的树。要做到这一点，我们可以为 router.navigate 方法中链接参数数组后的对象型参数指定 relativeTo 属性。只要把这个 relativeTo 属性设置为我们的 ActivatedRoute ，路由器就会把我们的导航信息和当前的 URL 合并在一起。
+# 当使用路由器的 navigateByUrl 方法时，导航总是绝对的
+
+// 把 ActivatedRoute 注入到构造函数中
+<source lang="html">
+constructor(
+  private service: CrisisService,
+  private route: ActivatedRoute,
+  private router: Router) {}
+<source/>
+<source lang="html">
+onSelect(crisis: Crisis) {
+  this.selectedId = crisis.id;
+
+  // Navigate with relative link
+  this.router.navigate([crisis.id], { relativeTo: this.route });
+}
+</source>
+<source lang="html">
+gotoCrises() {
+  let crisisId = this.crisis ? this.crisis.id : null;
+  // Pass along the crisis id if available
+  // so that the CrisisListComponent can select that crisis.
+  // Add a totally useless `foo` parameter for kicks.
+  // Relative navigation back to the crises
+  this.router.navigate(['../', { id: crisisId, foo: 'foo' }], { relativeTo: this.route });
+}
+<source/>
+----
+----
+=== 路由守卫 ===
+# 用 CanActivate 来处理导航到某路由的情况
+# 用 CanActivateChild 处理导航到子路由的情况
+# 用 CanDeactivate 来处理从当前路由离开的情况
+# 用 Resolve 在路由激活之前获取路由数据
+# 用 CanLoad 来处理异步导航到某特性模块的情况
+----
