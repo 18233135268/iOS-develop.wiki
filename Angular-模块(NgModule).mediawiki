@@ -1,0 +1,9 @@
+----
+== 声明组件、指令、管道 ==
+# 如果有两个同名指令，都叫做 HighlightDirective ，我们只要在 import 时使用 as 关键字来为第二个指令创建个别名就可以了,用于解决文件中使用指令类型时的冲突问题
+<source lang="html">
+import {
+  HighlightDirective as ContactHighlightDirective
+} from './contact/highlight.directive';
+</source>
+----
