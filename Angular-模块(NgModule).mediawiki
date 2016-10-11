@@ -7,3 +7,6 @@ import {
 } from './contact/highlight.directive';
 </source>
 ----
+== 相对于组件的路径 ==
+# module.id 是一个可用的半全局变量，它包含组件模版文件的绝对 URL
+# 设置 moduleId 可以为模版和样式表文件指定相对于组件类文件的位置。只要在 @Component 元数据中设置 moduleId 属性就可以了。
