@@ -1,2 +1,3 @@
-#[[基础介绍]]
-#[[Angular 模块(NgModule)]]
+# [[基础介绍]]
+# [[Angular 模块(NgModule)]]
+# [[组件之间的通讯]]
