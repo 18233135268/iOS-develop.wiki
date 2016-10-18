@@ -17,4 +17,12 @@ let octal: number = 0o744; // 八进制
 let color: string = "blue";
 color = 'red';
 </source>
+<source lang="TypeScript">
+// 可以使用模版字符串，可以定义多行文本和内嵌表达式，用 `` 包围，并且通过 ${expr} 这种形式嵌入表达式
+let name: string = `Gene`;
+let age: number = 37;
+let sentence: string = `Hello, my name is ${ name }.
+
+I'll be ${ age + 1 } years old next month.`;
+</source>
 ----
