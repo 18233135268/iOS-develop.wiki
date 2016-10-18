@@ -1,0 +1,20 @@
+----
+== 基本数据类型 ==
+=== 布尔 ===
+<source lang="TypeScript">
+let isDone: boolean = false;
+</source>
+=== 数字 ===
+<source lang="TypeScript">
+let decimal: number = 6; // 十进制
+let hex: number = 0xf00d; // 十六进制
+let binary: number = 0b1010; // 二进制
+let octal: number = 0o744; // 八进制
+</source>
+=== 字符串 ===
+<source lang="TypeScript">
+// 通过单引号或者双引号来扩起来
+let color: string = "blue";
+color = 'red';
+</source>
+----
