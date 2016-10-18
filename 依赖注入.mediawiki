@@ -1,0 +1,10 @@
+----
+== @Injectable 和嵌套服务依赖 ==
+=== @Injectable() ===
+<source lang="TypeScript">
+// 该装饰器让 Angular 有能力识别依赖
+@Injectable()
+export class UserContextService {
+}
+</source>
+----
