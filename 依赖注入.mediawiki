@@ -7,4 +7,91 @@
 export class UserContextService {
 }
 </source>
+== 配置注入器 ==
+<source lang="TypeScript">
+// 我们并不需要自己创建一个 Angular 注入器，Angular 在启动期间会自动为我们创建一个全应用级的注入器（在 main.ts 文件中）
+platformBrowserDynamic().bootstrapModule(AppModule
+</source>
+=== 在 NgModule 中注册 provider ===
+<source lang="TypeScript">
+@NgModule({
+  imports: [
+    BrowserModule
+  ],
+  declarations: [
+    AppComponent,
+    CarComponent,
+    HeroesComponent,
+    HeroListComponent,
+    InjectorComponent,
+    TestComponent,
+    ProvidersComponent,
+    Provider1Component,
+    Provider3Component,
+    Provider4Component,
+    Provider5Component,
+    Provider6aComponent,
+    Provider6bComponent,
+    Provider7Component,
+    Provider8Component,
+    Provider9Component,
+    Provider10Component,
+  ],
+  providers: [
+    UserService,
+    { provide: APP_CONFIG, useValue: HERO_DI_CONFIG }
+  ],
+  bootstrap: [ AppComponent, ProvidersComponent ]
+})
+export class AppModule { }
+</source>
+=== 在组件中注册 provider ===
+<source lang="TypeScript">
+import { Component }          from '@angular/core';
+
+import { HeroService }        from './hero.service';
+
+@Component({
+  selector: 'my-heroes',
+  providers: [HeroService],
+  template: `
+  <h2>Heroes</h2>
+  <hero-list></hero-list>
+  `
+})
+export class HeroesComponent { }
+</source>
+=== 在 NgModule 还是应用组件中注册 ===
+# NgModule 中的 provider 是被注册到根注入器的，所以任何注册到 NgModule 上的 provider 都可以被整个应用访问
+# 注册到应用组件上的职能在该组件及其子组件中可用
+== 注入实例 ==
+<source lang="TypeScript">
+// 这是一个 service
+import { Injectable } from '@angular/core';
+import { HEROES }     from './mock-heroes';
+@Injectable()
+export class HeroService {
+  getHeroes() { return HEROES;  }
+}
+</source>
+<source lang="TypeScript">
+// provider 的注入是在本组件的父组件中注册的
+import { Component }   from '@angular/core';
+import { Hero }        from './hero';
+import { HeroService } from './hero.service';
+@Component({
+  selector: 'hero-list',
+  template: `
+  <div *ngFor="let hero of heroes">
+    {{hero.id}} - {{hero.name}}
+  </div>
+  `
+})
+export class HeroListComponent {
+  heroes: Hero[];
+  constructor(heroService: HeroService) {
+    this.heroes = heroService.getHeroes();
+  }
+}
+</source>
 ----
