@@ -94,4 +94,12 @@ export class HeroListComponent {
   }
 }
 </source>
+== 显性注入器的创建 ==
+<source lang="TypeScript">
+  injector = ReflectiveInjector.resolveAndCreate([Car, Engine, Tires]);
+  let car = injector.get(Car);
+</source>
+== 单例服务 ==
+# 在一个注入器的范围内，依赖都是单例的。
+# Angular DI 是一个分层的依赖注入系统，这意味着被嵌套的注入器可以创建它们自己的 service 实例。
 ----
