@@ -105,5 +105,19 @@ export class HeroListComponent {
 == service 需要别的 service ==
 <source lang="TypeScript">
 // service 需要依赖别的 service
+import { Injectable } from '@angular/core';
+import { HEROES }     from './mock-heroes';
+import { Logger }     from '../logger.service';
+@Injectable()
+export class HeroService {
+  constructor(private logger: Logger) {  }
+  getHeroes() {
+    this.logger.log('Getting heroes ...');
+    return HEROES;
+  }
+}
 </source>
+== 为何 @Injectable()? ==
+# @Injectable() 标志着一个类可以被注入器实例化。通常来讲，在试图实例化一个没有被标识为 @Injectable() 的类是时候，注入器将会报告错误。
+# 建议为每个服务类都添加 @Injectable(), 包括那些没有依赖的。
 ----
