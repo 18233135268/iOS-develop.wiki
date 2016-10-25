@@ -1,0 +1,23 @@
+----
+== 添加路由 ==
+<source lang="TypeScript">
+// Angular 路由器是一个可选的外部 Angular NgModule,名叫 RouterModule, 路由器包含了多种服务（RouterModule）,多种指令（RouterOutlet,RouterLink,RouterLinkActive）和一套配置（Routes）
+</source>
+=== 设置 base 标签 ===
+<source lang="TypeScript">
+<head>
+  <base href="/">
+</source>
+=== 配置路由 ===
+<source lang="TypeScript">
+// 指向 HeroesComponent 的路由
+import { RouterModule }   from '@angular/router';
+
+RouterModule.forRoot([
+  {
+    path: 'heroes', // 路由器会用它来配置路由器中指定的路径和浏览器地址栏中的当前路径
+    component: HeroesComponent // 导航到此路由时，路由器需要创建的组件
+  }
+])
+</source>
+----
